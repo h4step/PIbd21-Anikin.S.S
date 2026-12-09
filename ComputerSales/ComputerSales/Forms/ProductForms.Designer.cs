@@ -40,15 +40,15 @@
             dataGridViewProducts.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewProducts.Location = new Point(16, 15);
             dataGridViewProducts.Name = "dataGridViewProducts";
-            dataGridViewProducts.Size = new Size(722, 334);
+            dataGridViewProducts.Size = new Size(757, 334);
             dataGridViewProducts.TabIndex = 0;
             dataGridViewProducts.CellContentClick += dataGridViewProducts_CellContentClick;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(16, 394);
+            btnAdd.Location = new Point(12, 384);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(165, 31);
+            btnAdd.Size = new Size(165, 41);
             btnAdd.TabIndex = 1;
             btnAdd.Text = "Добавить";
             btnAdd.UseVisualStyleBackColor = true;
@@ -56,9 +56,9 @@
             // 
             // btnEdit
             // 
-            btnEdit.Location = new Point(288, 394);
+            btnEdit.Location = new Point(304, 384);
             btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(165, 31);
+            btnEdit.Size = new Size(165, 41);
             btnEdit.TabIndex = 2;
             btnEdit.Text = "Редактировать";
             btnEdit.UseVisualStyleBackColor = true;
@@ -66,9 +66,9 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(561, 394);
+            btnDelete.Location = new Point(608, 384);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(165, 31);
+            btnDelete.Size = new Size(165, 41);
             btnDelete.TabIndex = 3;
             btnDelete.Text = "Удалить";
             btnDelete.UseVisualStyleBackColor = true;
@@ -84,7 +84,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewProducts);
             Name = "ProductForms";
-            Text = "ProductForms";
+            Text = "Продукты";
             ((System.ComponentModel.ISupportInitialize)dataGridViewProducts).EndInit();
             ResumeLayout(false);
         }

@@ -69,20 +69,20 @@
             // 
             // btnAddItem
             // 
-            btnAddItem.Location = new Point(456, 35);
-            btnAddItem.Name = "btnAddItem";
-            btnAddItem.Size = new Size(168, 36);
-            btnAddItem.TabIndex = 4;
-            btnAddItem.Text = "Добавить";
-            btnAddItem.UseVisualStyleBackColor = true;
-            btnAddItem.Click += btnAddItem_Click;
+            btnAdd.Location = new Point(456, 35);
+            btnAdd.Name = "btnAdd";
+            btnAdd.Size = new Size(168, 36);
+            btnAdd.TabIndex = 4;
+            btnAdd.Text = "Добавить";
+            btnAdd.UseVisualStyleBackColor = true;
+            btnAdd.Click += btnAdd_Click;
             // 
             // dataGridViewItems
             // 
             dataGridViewItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewItems.Location = new Point(12, 137);
             dataGridViewItems.Name = "dataGridViewItems";
-            dataGridViewItems.Size = new Size(598, 171);
+            dataGridViewItems.Size = new Size(432, 185);
             dataGridViewItems.TabIndex = 5;
             // 
             // lblTotalAmount
@@ -96,23 +96,23 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(32, 344);
+            btnSave.Location = new Point(26, 359);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(214, 52);
             btnSave.TabIndex = 7;
             btnSave.Text = "Провести продажу";
             btnSave.UseVisualStyleBackColor = true;
-            btnSave.Click += btnSave_Click;
+            btnSave.Click += btnSave_Click_1;
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(310, 344);
+            btnCancel.Location = new Point(240, 359);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(190, 52);
             btnCancel.TabIndex = 8;
             btnCancel.Text = "Отмена";
             btnCancel.UseVisualStyleBackColor = true;
-            btnCancel.Click += btnCancel_Click;
+            btnCancel.Click += btnCancel_Click_1;
             // 
             // SaleEditForm
             // 
@@ -129,7 +129,7 @@
             Controls.Add(dtpSaleDate);
             Controls.Add(cmbClient);
             Name = "SaleEditForm";
-            Text = "SaleEditForm";
+            Text = "Редактирование продаж";
             ((System.ComponentModel.ISupportInitialize)numCount).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewItems).EndInit();
             ResumeLayout(false);

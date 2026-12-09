@@ -53,6 +53,7 @@ namespace ComputerSales
             services.AddTransient<ISaleRepository, SaleRepository>();
             services.AddTransient<ISaleProductRepository, SaleProductRepository>();
 
+            // Регистрация главной формы 
             services.AddTransient<MainForm>();
             services.AddTransient<ProductEditForm>();
             services.AddTransient<SaleEditForm>();
