@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Forms;
 using ComputerSales.Forms;
+using ComputerSales.Reports;
 using ComputerSales.Repositories;
 using ComputerSales.Repositories.IRepositories;
 
@@ -13,6 +14,7 @@ namespace ComputerSales
         private readonly IProductRepository _productRepository;
         private readonly ISaleRepository _saleRepository;
         private readonly ISaleProductRepository _saleProductRepository;
+        private readonly ReportService _reportService;
 
         public MainForm()
         {
@@ -24,13 +26,15 @@ namespace ComputerSales
             IClientRepository clientRepository,
             IProductRepository productRepository,
             ISaleRepository saleRepository,
-            ISaleProductRepository saleProductRepository) : this()
+            ISaleProductRepository saleProductRepository,
+            ReportService reportService) : this()
         {
             _categoryRepository = categoryRepository;
             _clientRepository = clientRepository;
             _productRepository = productRepository;
             _saleRepository = saleRepository;
             _saleProductRepository = saleProductRepository;
+            _reportService = reportService;
         }
 
         private void справочникиToolStripMenuItem_Click(object sender, EventArgs e)
@@ -71,7 +75,14 @@ namespace ComputerSales
 
         private void ОтчетыToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Раздел отчетов пока пуст.", "Отчеты", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (_reportService == null)
+            {
+                MessageBox.Show("Сервис отчетов не инициализирован.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            using var form = new ReportsForm(_reportService);
+            form.ShowDialog();
         }
     }
 }
