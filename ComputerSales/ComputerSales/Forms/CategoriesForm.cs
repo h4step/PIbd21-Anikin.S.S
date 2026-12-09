@@ -111,9 +111,18 @@ namespace ComputerSales.Forms
                     _categoryRepository.Delete(selectedCategory.Id);
                     LoadCategories();
                 }
+                catch (Exception ex) when (ex.InnerException is Npgsql.PostgresException { SqlState: "23503" }
+                           || ex.InnerException?.InnerException is Npgsql.PostgresException { SqlState: "23503" })
+                {
+                    MessageBox.Show(
+                        "Нельзя удалить запись, так как она уже используется в операциях.",
+                        "Ошибка",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Не удалось удалить категорию: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Не удалось удалить запись - запись уже используется в других операциях", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
