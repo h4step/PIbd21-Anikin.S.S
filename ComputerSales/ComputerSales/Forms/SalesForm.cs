@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using ComputerSales.Models;
-using ComputerSales.Repositories;
+using ComputerSales.Repositories.IRepositories;
 
 namespace ComputerSales.Forms
 {

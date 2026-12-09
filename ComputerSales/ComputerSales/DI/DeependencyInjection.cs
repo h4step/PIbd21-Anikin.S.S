@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using ComputerSales.Repositories;
 using System;
+using ComputerSales.Repositories.IRepositories;
 
 namespace ComputerSales
 {

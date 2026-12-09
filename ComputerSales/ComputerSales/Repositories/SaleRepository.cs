@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using ComputerSales.Models;
+using ComputerSales.Repositories.IRepositories;
 
 namespace ComputerSales.Repositories
 {
