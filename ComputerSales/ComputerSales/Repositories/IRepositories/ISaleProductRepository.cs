@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using ComputerSales.Models;
 
-namespace ComputerSales.Repositories
+namespace ComputerSales.Repositories.IRepositories
 {
     public interface ISaleProductRepository
     {

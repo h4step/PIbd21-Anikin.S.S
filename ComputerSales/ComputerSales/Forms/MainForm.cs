@@ -2,6 +2,7 @@ using System;
 using System.Windows.Forms;
 using ComputerSales.Forms;
 using ComputerSales.Repositories;
+using ComputerSales.Repositories.IRepositories;
 
 namespace ComputerSales
 {

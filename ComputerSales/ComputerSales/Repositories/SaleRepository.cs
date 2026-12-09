@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ComputerSales.Data;
 using ComputerSales.Models;
+using ComputerSales.Repositories.IRepositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

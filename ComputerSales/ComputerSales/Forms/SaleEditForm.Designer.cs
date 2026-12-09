@@ -69,13 +69,13 @@
             // 
             // btnAddItem
             // 
-            btnAdd.Location = new Point(456, 35);
-            btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(168, 36);
-            btnAdd.TabIndex = 4;
-            btnAdd.Text = "Добавить";
-            btnAdd.UseVisualStyleBackColor = true;
-            btnAdd.Click += btnAdd_Click;
+            btnAddItem.Location = new Point(456, 35);
+            btnAddItem.Name = "btnAdd";
+            btnAddItem.Size = new Size(168, 36);
+            btnAddItem.TabIndex = 4;
+            btnAddItem.Text = "Добавить";
+            btnAddItem.UseVisualStyleBackColor = true;
+            btnAddItem.Click += btnAdd_Click;
             // 
             // dataGridViewItems
             // 

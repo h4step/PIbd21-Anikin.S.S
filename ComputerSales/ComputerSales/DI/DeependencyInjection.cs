@@ -2,6 +2,7 @@
 using ComputerSales.Data;
 using ComputerSales.Forms;
 using ComputerSales.Repositories;
+using ComputerSales.Repositories.IRepositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,7 +54,7 @@ namespace ComputerSales
             services.AddTransient<ISaleRepository, SaleRepository>();
             services.AddTransient<ISaleProductRepository, SaleProductRepository>();
 
-            // Регистрация главной формы 
+           
             services.AddTransient<MainForm>();
             services.AddTransient<ProductEditForm>();
             services.AddTransient<SaleEditForm>();
