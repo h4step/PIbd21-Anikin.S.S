@@ -178,7 +178,7 @@
             Controls.Add(txtPrice);
             Controls.Add(txtName);
             Name = "ProductEditForm";
-            Text = "ProductEditForm";
+            Text = "Редактирование продуктов";
             ResumeLayout(false);
             PerformLayout();
         }

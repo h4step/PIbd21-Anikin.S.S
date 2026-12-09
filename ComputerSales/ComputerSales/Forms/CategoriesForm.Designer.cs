@@ -40,14 +40,14 @@
             dataGridViewCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewCategories.Location = new Point(28, 18);
             dataGridViewCategories.Name = "dataGridViewCategories";
-            dataGridViewCategories.Size = new Size(578, 316);
+            dataGridViewCategories.Size = new Size(737, 316);
             dataGridViewCategories.TabIndex = 0;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(28, 415);
+            btnAdd.Location = new Point(28, 382);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(75, 23);
+            btnAdd.Size = new Size(132, 56);
             btnAdd.TabIndex = 1;
             btnAdd.Text = "Добавить";
             btnAdd.UseVisualStyleBackColor = true;
@@ -55,9 +55,9 @@
             // 
             // btnEdit
             // 
-            btnEdit.Location = new Point(336, 415);
+            btnEdit.Location = new Point(322, 382);
             btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(113, 23);
+            btnEdit.Size = new Size(144, 56);
             btnEdit.TabIndex = 2;
             btnEdit.Text = "Редактировать";
             btnEdit.UseVisualStyleBackColor = true;
@@ -65,9 +65,9 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(659, 415);
+            btnDelete.Location = new Point(644, 382);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(75, 23);
+            btnDelete.Size = new Size(121, 56);
             btnDelete.TabIndex = 3;
             btnDelete.Text = "Удалить";
             btnDelete.UseVisualStyleBackColor = true;
@@ -83,7 +83,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewCategories);
             Name = "CategoriesForm";
-            Text = "Form1";
+            Text = "Категории";
             ((System.ComponentModel.ISupportInitialize)dataGridViewCategories).EndInit();
             ResumeLayout(false);
         }

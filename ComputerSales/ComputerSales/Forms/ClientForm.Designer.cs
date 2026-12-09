@@ -47,7 +47,7 @@
             // 
             btnAdd.Location = new Point(24, 221);
             btnAdd.Name = "btnAdd";
-            btnAdd.Size = new Size(141, 33);
+            btnAdd.Size = new Size(141, 42);
             btnAdd.TabIndex = 1;
             btnAdd.Text = "Добавить";
             btnAdd.UseVisualStyleBackColor = true;
@@ -55,9 +55,9 @@
             // 
             // btnEdit
             // 
-            btnEdit.Location = new Point(244, 221);
+            btnEdit.Location = new Point(303, 221);
             btnEdit.Name = "btnEdit";
-            btnEdit.Size = new Size(141, 33);
+            btnEdit.Size = new Size(141, 42);
             btnEdit.TabIndex = 2;
             btnEdit.Text = "Редактировать";
             btnEdit.UseVisualStyleBackColor = true;
@@ -65,9 +65,9 @@
             // 
             // btnDelete
             // 
-            btnDelete.Location = new Point(462, 221);
+            btnDelete.Location = new Point(557, 221);
             btnDelete.Name = "btnDelete";
-            btnDelete.Size = new Size(141, 33);
+            btnDelete.Size = new Size(141, 42);
             btnDelete.TabIndex = 3;
             btnDelete.Text = "Удалить";
             btnDelete.UseVisualStyleBackColor = true;
@@ -77,13 +77,13 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 268);
+            ClientSize = new Size(740, 291);
             Controls.Add(btnDelete);
             Controls.Add(btnEdit);
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewClients);
             Name = "ClientForm";
-            Text = "ClientForm";
+            Text = "Клиенты";
             ((System.ComponentModel.ISupportInitialize)dataGridViewClients).EndInit();
             ResumeLayout(false);
         }

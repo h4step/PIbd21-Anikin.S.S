@@ -40,20 +40,20 @@
             dataGridViewSales.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewSales.Location = new Point(12, 22);
             dataGridViewSales.Name = "dataGridViewSales";
-            dataGridViewSales.Size = new Size(296, 210);
+            dataGridViewSales.Size = new Size(380, 210);
             dataGridViewSales.TabIndex = 0;
             // 
             // dataGridViewSaleItems
             // 
             dataGridViewSaleItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewSaleItems.Location = new Point(379, 22);
+            dataGridViewSaleItems.Location = new Point(489, 22);
             dataGridViewSaleItems.Name = "dataGridViewSaleItems";
-            dataGridViewSaleItems.Size = new Size(347, 210);
+            dataGridViewSaleItems.Size = new Size(397, 210);
             dataGridViewSaleItems.TabIndex = 1;
             // 
             // btnAdd
             // 
-            btnAdd.Location = new Point(12, 369);
+            btnAdd.Location = new Point(344, 285);
             btnAdd.Name = "btnAdd";
             btnAdd.Size = new Size(190, 69);
             btnAdd.TabIndex = 2;
@@ -65,12 +65,12 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(898, 384);
             Controls.Add(btnAdd);
             Controls.Add(dataGridViewSaleItems);
             Controls.Add(dataGridViewSales);
             Name = "SalesForm";
-            Text = "SalesForm";
+            Text = "Продажа";
             ((System.ComponentModel.ISupportInitialize)dataGridViewSales).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewSaleItems).EndInit();
             ResumeLayout(false);

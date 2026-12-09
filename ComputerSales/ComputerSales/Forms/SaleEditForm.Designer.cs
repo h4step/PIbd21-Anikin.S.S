@@ -100,7 +100,7 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(32, 344);
+            btnSave.Location = new Point(26, 359);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(171, 52);
             btnSave.TabIndex = 7;
@@ -110,7 +110,7 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(241, 344);
+            btnCancel.Location = new Point(240, 359);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(190, 52);
             btnCancel.TabIndex = 8;
@@ -133,7 +133,7 @@
             Controls.Add(dtpSaleDate);
             Controls.Add(cmbClient);
             Name = "SaleEditForm";
-            Text = "SaleEditForm";
+            Text = "Редактирование продаж";
             ((System.ComponentModel.ISupportInitialize)numCount).EndInit();
             ((System.ComponentModel.ISupportInitialize)dataGridViewItems).EndInit();
             ResumeLayout(false);

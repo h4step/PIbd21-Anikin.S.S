@@ -45,7 +45,7 @@
             // 
             // txtPhone
             // 
-            txtPhone.Location = new Point(222, 31);
+            txtPhone.Location = new Point(25, 89);
             txtPhone.Name = "txtPhone";
             txtPhone.Size = new Size(152, 23);
             txtPhone.TabIndex = 1;
@@ -53,7 +53,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(71, 57);
+            label1.Location = new Point(83, 57);
             label1.Name = "label1";
             label1.Size = new Size(34, 15);
             label1.TabIndex = 2;
@@ -62,7 +62,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(276, 57);
+            label2.Location = new Point(70, 115);
             label2.Name = "label2";
             label2.Size = new Size(56, 15);
             label2.TabIndex = 3;
@@ -70,9 +70,9 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(36, 138);
+            btnSave.Location = new Point(25, 156);
             btnSave.Name = "btnSave";
-            btnSave.Size = new Size(128, 25);
+            btnSave.Size = new Size(128, 36);
             btnSave.TabIndex = 4;
             btnSave.Text = "Сохранить";
             btnSave.UseVisualStyleBackColor = true;
@@ -80,9 +80,9 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(246, 138);
+            btnCancel.Location = new Point(202, 156);
             btnCancel.Name = "btnCancel";
-            btnCancel.Size = new Size(128, 25);
+            btnCancel.Size = new Size(128, 36);
             btnCancel.TabIndex = 5;
             btnCancel.Text = "Отмена";
             btnCancel.UseVisualStyleBackColor = true;
@@ -92,7 +92,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(498, 247);
+            ClientSize = new Size(389, 210);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(label2);
@@ -100,7 +100,7 @@
             Controls.Add(txtPhone);
             Controls.Add(txtFullName);
             Name = "ClientEditForm";
-            Text = "ClientEditForm";
+            Text = "Редактирование клиентов";
             ResumeLayout(false);
             PerformLayout();
         }
