@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
@@ -71,8 +72,43 @@ namespace ComputerSales.Builders
             stylesPart.Stylesheet.Save();
 
             var worksheetPart = workbookPart.AddNewPart<WorksheetPart>();
+            var worksheet = new Worksheet();
+
+            var columns = new Columns();
+            for (int colIdx = 0; colIdx < _headers.Length; colIdx++)
+            {
+                int maxLen = _headers[colIdx]?.Length ?? 10;
+
+                foreach (var r in _rows)
+                {
+                    if (colIdx < r.Length && r[colIdx] != null)
+                    {
+                        int len = r[colIdx].ToString()!.Length;
+                        if (len > maxLen) maxLen = len;
+                    }
+                }
+
+                if (_totalRow != null && colIdx < _totalRow.Length && _totalRow[colIdx] != null)
+                {
+                    int len = _totalRow[colIdx].ToString()!.Length;
+                    if (len > maxLen) maxLen = len;
+                }
+
+                double width = Math.Max(maxLen + 5, 12);
+                columns.Append(new Column
+                {
+                    Min = (uint)(colIdx + 1),
+                    Max = (uint)(colIdx + 1),
+                    Width = width,
+                    BestFit = true,
+                    CustomWidth = true
+                });
+            }
+            worksheet.Append(columns);
+
             var sheetData = new SheetData();
-            worksheetPart.Worksheet = new Worksheet(sheetData);
+            worksheet.Append(sheetData);
+            worksheetPart.Worksheet = worksheet;
 
             var sheets = workbookPart.Workbook.AppendChild(new Sheets());
             sheets.Append(new Sheet
@@ -98,7 +134,7 @@ namespace ComputerSales.Builders
                 sheetData.Append(subRow);
             }
 
-            rowIndex++; 
+            rowIndex++;
 
             var headerRow = new Row { RowIndex = rowIndex++ };
             for (int i = 0; i < _headers.Length; i++)
@@ -107,7 +143,6 @@ namespace ComputerSales.Builders
             }
             sheetData.Append(headerRow);
 
-            
             foreach (var r in _rows)
             {
                 var dataRow = new Row { RowIndex = rowIndex++ };
@@ -151,7 +186,7 @@ namespace ComputerSales.Builders
                 {
                     CellReference = cellRef,
                     DataType = CellValues.Number,
-                    CellValue = new CellValue(Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture) ?? "0"),
+                    CellValue = new CellValue(Convert.ToString(value, CultureInfo.InvariantCulture) ?? "0"),
                     StyleIndex = styleIndex
                 };
             }
@@ -184,6 +219,7 @@ namespace ComputerSales.Builders
                 new DocumentFormat.OpenXml.Spreadsheet.Font(new Bold(), new FontSize { Val = 14 }, new FontName { Val = "Calibri" }),
                 new DocumentFormat.OpenXml.Spreadsheet.Font(new Bold(), new FontSize { Val = 11 }, new FontName { Val = "Calibri" })
             );
+
             var fills = new Fills(
                 new Fill(new PatternFill { PatternType = PatternValues.None }),
                 new Fill(new PatternFill { PatternType = PatternValues.Gray125 }),
@@ -201,11 +237,11 @@ namespace ComputerSales.Builders
             );
 
             var cellFormats = new CellFormats(
-                new CellFormat { FontId = 0, FillId = 0, BorderId = 0 }, 
-                new CellFormat { FontId = 1, FillId = 0, BorderId = 0 }, 
-                new CellFormat { FontId = 2, FillId = 2, BorderId = 1, Alignment = new Alignment { Horizontal = HorizontalAlignmentValues.Center } }, 
-                new CellFormat { FontId = 0, FillId = 0, BorderId = 1 }, 
-                new CellFormat { FontId = 2, FillId = 2, BorderId = 1 }  
+                new CellFormat { FontId = 0, FillId = 0, BorderId = 0 },
+                new CellFormat { FontId = 1, FillId = 0, BorderId = 0 },
+                new CellFormat { FontId = 2, FillId = 2, BorderId = 1, Alignment = new Alignment { Horizontal = HorizontalAlignmentValues.Center } },
+                new CellFormat { FontId = 0, FillId = 0, BorderId = 1 },
+                new CellFormat { FontId = 2, FillId = 2, BorderId = 1 }
             );
 
             return new Stylesheet(fonts, fills, borders, cellFormats);

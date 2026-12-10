@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using ComputerSales.Reports;
 
@@ -6,7 +7,14 @@ namespace ComputerSales.Forms
 {
     public partial class ReportsForm : Form
     {
-        private readonly ReportService _reportService;
+        private readonly ReportService _reportService = null!;
+
+        private sealed class FilterItem
+        {
+            public int? Id { get; init; }
+            public string Name { get; init; } = string.Empty;
+            public override string ToString() => Name;
+        }
 
         public ReportsForm()
         {
@@ -15,10 +23,30 @@ namespace ComputerSales.Forms
 
         public ReportsForm(ReportService reportService) : this()
         {
-            _reportService = reportService;
+            _reportService = reportService ?? throw new ArgumentNullException(nameof(reportService));
             dtpFrom.Value = DateTime.Today.AddMonths(-1);
             dtpTo.Value = DateTime.Today;
             dtpPdfDate.Value = DateTime.Today;
+
+            LoadProductFilter();
+        }
+
+        private void LoadProductFilter()
+        {
+            var items = new List<FilterItem>
+            {
+                new FilterItem { Id = null, Name = "— Все товары —" }
+            };
+
+            foreach (var product in _reportService.GetProductsForFilter())
+            {
+                items.Add(new FilterItem { Id = product.Id, Name = product.Name });
+            }
+
+            cmbExcelProduct.DataSource = items;
+            cmbExcelProduct.DisplayMember = nameof(FilterItem.Name);
+            cmbExcelProduct.ValueMember = nameof(FilterItem.Id);
+            cmbExcelProduct.SelectedIndex = 0;
         }
 
         private void btnExportWord_Click(object sender, EventArgs e)
@@ -73,7 +101,14 @@ namespace ComputerSales.Forms
 
             try
             {
-                _reportService.GenerateOperationsExcelReport(sfd.FileName, dtpFrom.Value, dtpTo.Value);
+                int? selectedProductId = (cmbExcelProduct.SelectedItem as FilterItem)?.Id;
+
+                _reportService.GenerateOperationsExcelReport(
+                    sfd.FileName,
+                    dtpFrom.Value,
+                    dtpTo.Value,
+                    selectedProductId);
+
                 MessageBox.Show("Отчет Excel успешно сформирован!", "Готово", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)

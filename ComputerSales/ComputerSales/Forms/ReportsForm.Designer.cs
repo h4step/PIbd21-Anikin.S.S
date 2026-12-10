@@ -43,6 +43,8 @@
             btnExportPdf = new Button();
             dtpPdfDate = new DateTimePicker();
             label3 = new Label();
+            cmbExcelProduct = new ComboBox();
+            label4 = new Label();
             gbWord.SuspendLayout();
             gbExcel.SuspendLayout();
             gbPdf.SuspendLayout();
@@ -109,6 +111,8 @@
             // 
             // gbExcel
             // 
+            gbExcel.Controls.Add(label4);
+            gbExcel.Controls.Add(cmbExcelProduct);
             gbExcel.Controls.Add(btnExportExcel);
             gbExcel.Controls.Add(dtpTo);
             gbExcel.Controls.Add(dtpFrom);
@@ -116,14 +120,14 @@
             gbExcel.Controls.Add(label1);
             gbExcel.Location = new Point(12, 125);
             gbExcel.Name = "gbExcel";
-            gbExcel.Size = new Size(299, 112);
+            gbExcel.Size = new Size(299, 145);
             gbExcel.TabIndex = 1;
             gbExcel.TabStop = false;
             gbExcel.Text = "Отчет 2. Операции по товарам за период в Excel ";
             // 
             // btnExportExcel
             // 
-            btnExportExcel.Location = new Point(79, 65);
+            btnExportExcel.Location = new Point(140, 86);
             btnExportExcel.Name = "btnExportExcel";
             btnExportExcel.Size = new Size(134, 28);
             btnExportExcel.TabIndex = 4;
@@ -170,7 +174,7 @@
             gbPdf.Controls.Add(btnExportPdf);
             gbPdf.Controls.Add(dtpPdfDate);
             gbPdf.Controls.Add(label3);
-            gbPdf.Location = new Point(12, 243);
+            gbPdf.Location = new Point(12, 276);
             gbPdf.Name = "gbPdf";
             gbPdf.Size = new Size(339, 109);
             gbPdf.TabIndex = 2;
@@ -203,6 +207,24 @@
             label3.Size = new Size(35, 15);
             label3.TabIndex = 0;
             label3.Text = "Дата:";
+            // 
+            // cmbExcelProduct
+            // 
+            cmbExcelProduct.DropDownStyle = ComboBoxStyle.DropDownList;
+            cmbExcelProduct.FormattingEnabled = true;
+            cmbExcelProduct.Location = new Point(6, 86);
+            cmbExcelProduct.Name = "cmbExcelProduct";
+            cmbExcelProduct.Size = new Size(121, 23);
+            cmbExcelProduct.TabIndex = 5;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(8, 68);
+            label4.Name = "label4";
+            label4.Size = new Size(43, 15);
+            label4.TabIndex = 6;
+            label4.Text = "Товар:";
             // 
             // ReportsForm
             // 
@@ -240,5 +262,7 @@
         private Button btnExportPdf;
         private DateTimePicker dtpPdfDate;
         private Label label3;
+        private Label label4;
+        private ComboBox cmbExcelProduct;
     }
 }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ComputerSales.Builders;
+using ComputerSales.Models;
 using ComputerSales.Repositories;
 using ComputerSales.Repositories.IRepositories;
 using Microsoft.Extensions.Logging;
@@ -31,6 +32,11 @@ namespace ComputerSales.Reports
             _saleRepository = saleRepository;
             _saleProductRepository = saleProductRepository;
             _logger = logger;
+        }
+
+        public List<Product> GetProductsForFilter()
+        {
+            return _productRepository.GetAll().OrderBy(p => p.Name).ToList();
         }
 
         public void GenerateDirectoriesWordReport(
@@ -106,11 +112,11 @@ namespace ComputerSales.Reports
             }
         }
 
-        public void GenerateOperationsExcelReport(string filePath, DateTime dateFrom, DateTime dateTo)
+        public void GenerateOperationsExcelReport(string filePath, DateTime dateFrom, DateTime dateTo, int? productId = null)
         {
             _logger.LogInformation(
-                "Запуск Отчета 2 (Excel). Файл: {FilePath}, Период: {From:dd.MM.yyyy} - {To:dd.MM.yyyy}",
-                filePath, dateFrom, dateTo);
+                "Запуск Отчета 2 (Excel). Файл: {FilePath}, Период: {From:dd.MM.yyyy} - {To:dd.MM.yyyy}, ProductId: {ProductId}",
+                filePath, dateFrom, dateTo, productId?.ToString() ?? "Все");
 
             try
             {
@@ -118,6 +124,11 @@ namespace ComputerSales.Reports
                 var end = dateTo.Date.AddDays(1).AddTicks(-1);
 
                 var products = _productRepository.GetAll().ToList();
+                if (productId.HasValue)
+                {
+                    products = products.Where(p => p.Id == productId.Value).ToList();
+                }
+
                 var sales = _saleRepository.GetAll()
                     .Where(s => s.SaleDate >= start && s.SaleDate <= end)
                     .ToList();
@@ -149,9 +160,13 @@ namespace ComputerSales.Reports
                     .Where(x => x.TotalQty > 0)
                     .ToList();
 
+                string filterLabel = productId.HasValue && products.Count > 0
+                    ? $"Товар: {products[0].Name}"
+                    : "Товар: Все товары";
+
                 var builder = new ExcelBuilder()
                     .SetTitle("Отчет по движению товаров в продажах")
-                    .SetSubtitle($"Период: с {start:dd.MM.yyyy} по {dateTo:dd.MM.yyyy}")
+                    .SetSubtitle($"Период: с {start:dd.MM.yyyy} по {dateTo:dd.MM.yyyy} | {filterLabel}")
                     .SetHeaders("ID товара", "Наименование товара", "Кол-во чеков (Продажи)", "Продано шт. (Позиции)", "Выручка, руб.", "Прибыль, руб.");
 
                 foreach (var row in reportRows)
