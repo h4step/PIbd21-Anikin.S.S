@@ -75,7 +75,7 @@
             btnAddItem.TabIndex = 4;
             btnAddItem.Text = "Добавить";
             btnAddItem.UseVisualStyleBackColor = true;
-            btnAddItem.Click += btnAdd_Click;
+            btnAddItem.Click += btnAddItem_Click;
             // 
             // dataGridViewItems
             // 
@@ -102,7 +102,7 @@
             btnSave.TabIndex = 7;
             btnSave.Text = "Провести продажу";
             btnSave.UseVisualStyleBackColor = true;
-            btnSave.Click += btnSave_Click_1;
+            btnSave.Click += btnSave_Click;
             // 
             // btnCancel
             // 
@@ -112,7 +112,7 @@
             btnCancel.TabIndex = 8;
             btnCancel.Text = "Отмена";
             btnCancel.UseVisualStyleBackColor = true;
-            btnCancel.Click += btnCancel_Click_1;
+            btnCancel.Click += btnCancel_Click;
             // 
             // SaleEditForm
             // 

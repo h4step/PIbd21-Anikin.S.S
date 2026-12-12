@@ -8,6 +8,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Serilog;
+using ComputerSales.Reports;
 
 namespace ComputerSales
 {
@@ -59,6 +60,9 @@ namespace ComputerSales
             services.AddTransient<ProductEditForm>();
             services.AddTransient<SaleEditForm>();
             services.AddTransient<SalesForm>();
+
+            services.AddTransient<ReportService>();
+            services.AddTransient<ReportsForm>();
 
             return services.BuildServiceProvider();
         }

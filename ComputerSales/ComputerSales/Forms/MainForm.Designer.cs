@@ -86,7 +86,7 @@
             // продажиToolStripMenuItem
             // 
             продажиToolStripMenuItem.Name = "продажиToolStripMenuItem";
-            продажиToolStripMenuItem.Size = new Size(125, 22);
+            продажиToolStripMenuItem.Size = new Size(180, 22);
             продажиToolStripMenuItem.Text = "Продажи";
             продажиToolStripMenuItem.Click += ПродажиToolStripMenuItem_Click;
             // 
