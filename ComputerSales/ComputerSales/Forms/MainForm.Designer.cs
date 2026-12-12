@@ -54,26 +54,25 @@
             справочникиToolStripMenuItem.Name = "справочникиToolStripMenuItem";
             справочникиToolStripMenuItem.Size = new Size(94, 20);
             справочникиToolStripMenuItem.Text = "Справочники";
-            справочникиToolStripMenuItem.Click += справочникиToolStripMenuItem_Click;
             // 
             // категорииToolStripMenuItem
             // 
             категорииToolStripMenuItem.Name = "категорииToolStripMenuItem";
-            категорииToolStripMenuItem.Size = new Size(131, 22);
+            категорииToolStripMenuItem.Size = new Size(180, 22);
             категорииToolStripMenuItem.Text = "Категории";
             категорииToolStripMenuItem.Click += КатегорииToolStripMenuItem_Click;
             // 
             // товарыToolStripMenuItem
             // 
             товарыToolStripMenuItem.Name = "товарыToolStripMenuItem";
-            товарыToolStripMenuItem.Size = new Size(131, 22);
+            товарыToolStripMenuItem.Size = new Size(180, 22);
             товарыToolStripMenuItem.Text = "Товары";
             товарыToolStripMenuItem.Click += ТоварыToolStripMenuItem_Click;
             // 
             // клиентыToolStripMenuItem
             // 
             клиентыToolStripMenuItem.Name = "клиентыToolStripMenuItem";
-            клиентыToolStripMenuItem.Size = new Size(131, 22);
+            клиентыToolStripMenuItem.Size = new Size(180, 22);
             клиентыToolStripMenuItem.Text = "Клиенты";
             клиентыToolStripMenuItem.Click += КлиентыToolStripMenuItem_Click;
             // 
@@ -83,7 +82,6 @@
             операцииToolStripMenuItem.Name = "операцииToolStripMenuItem";
             операцииToolStripMenuItem.Size = new Size(75, 20);
             операцииToolStripMenuItem.Text = "Операции";
-            операцииToolStripMenuItem.Click += операцииToolStripMenuItem_Click;
             // 
             // продажиToolStripMenuItem
             // 

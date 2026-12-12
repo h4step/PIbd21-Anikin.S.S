@@ -33,14 +33,6 @@ namespace ComputerSales
             _saleProductRepository = saleProductRepository;
         }
 
-        private void ñïğàâî÷íèêèToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void îïåğàöèèToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-        }
-
         private void ÊàòåãîğèèToolStripMenuItem_Click(object sender, EventArgs e)
         {
             using var form = new CategoriesForm(_categoryRepository);
