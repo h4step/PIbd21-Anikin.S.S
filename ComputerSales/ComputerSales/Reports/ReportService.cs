@@ -112,6 +112,7 @@ namespace ComputerSales.Reports
             }
         }
 
+        // ОТЧЕТ 2: История продаж товаров по клиентам и чекам за период в Excel (.xlsx)
         public void GenerateOperationsExcelReport(string filePath, DateTime dateFrom, DateTime dateTo, int? productId = null)
         {
             _logger.LogInformation(
@@ -123,69 +124,87 @@ namespace ComputerSales.Reports
                 var start = dateFrom.Date;
                 var end = dateTo.Date.AddDays(1).AddTicks(-1);
 
-                var products = _productRepository.GetAll().ToList();
+                var productsById = _productRepository.GetAll().ToDictionary(p => p.Id, p => p);
+                var clientsById = _clientRepository.GetAll().ToDictionary(c => c.Id, c => c.FullName);
+
+                var salesById = _saleRepository.GetAll()
+                    .Where(s => s.SaleDate >= start && s.SaleDate <= end)
+                    .ToDictionary(s => s.Id, s => s);
+
+                var saleProductsQuery = _saleProductRepository.GetAll()
+                    .Where(sp => salesById.ContainsKey(sp.SaleId) && productsById.ContainsKey(sp.ProductId));
+
                 if (productId.HasValue)
                 {
-                    products = products.Where(p => p.Id == productId.Value).ToList();
+                    saleProductsQuery = saleProductsQuery.Where(sp => sp.ProductId == productId.Value);
                 }
 
-                var sales = _saleRepository.GetAll()
-                    .Where(s => s.SaleDate >= start && s.SaleDate <= end)
-                    .ToList();
-                var saleIds = sales.Select(s => s.Id).ToHashSet();
-
-                var saleProducts = _saleProductRepository.GetAll()
-                    .Where(sp => saleIds.Contains(sp.SaleId))
-                    .ToList();
-
-                var reportRows = products
-                    .Select(p =>
+                var reportRows = saleProductsQuery
+                    .Select(sp =>
                     {
-                        var items = saleProducts.Where(sp => sp.ProductId == p.Id).ToList();
-                        var distinctSalesCount = items.Select(sp => sp.SaleId).Distinct().Count();
-                        var totalQty = items.Sum(sp => sp.Count);
-                        var revenue = items.Sum(sp => sp.Count * sp.PriceAtSale);
-                        var profit = items.Sum(sp => sp.Count * (sp.PriceAtSale - p.CostPrice));
+                        var sale = salesById[sp.SaleId];
+                        var product = productsById[sp.ProductId];
+                        var clientName = clientsById.TryGetValue(sale.ClientId, out var name)
+                            ? name
+                            : $"Клиент #{sale.ClientId}";
+
+                        var sum = sp.Count * sp.PriceAtSale;
+                        var profit = sp.Count * (sp.PriceAtSale - product.CostPrice);
 
                         return new
                         {
-                            p.Id,
-                            p.Name,
-                            SalesCount = distinctSalesCount,
-                            TotalQty = totalQty,
-                            Revenue = revenue,
+                            SaleId = sale.Id,
+                            SaleDate = sale.SaleDate,
+                            ClientName = clientName,
+                            ProductName = product.Name,
+                            Count = sp.Count,
+                            PriceAtSale = sp.PriceAtSale,
+                            Sum = sum,
                             Profit = profit
                         };
                     })
-                    .Where(x => x.TotalQty > 0)
+                    .OrderBy(r => r.SaleDate)
+                    .ThenBy(r => r.SaleId)
                     .ToList();
 
-                string filterLabel = productId.HasValue && products.Count > 0
-                    ? $"Товар: {products[0].Name}"
+                string filterLabel = productId.HasValue && productsById.TryGetValue(productId.Value, out var selectedProd)
+                    ? $"Товар: {selectedProd.Name}"
                     : "Товар: Все товары";
 
                 var builder = new ExcelBuilder()
-                    .SetTitle("Отчет по движению товаров в продажах")
+                    .SetTitle("История продаж товаров по клиентам")
                     .SetSubtitle($"Период: с {start:dd.MM.yyyy} по {dateTo:dd.MM.yyyy} | {filterLabel}")
-                    .SetHeaders("ID товара", "Наименование товара", "Кол-во чеков (Продажи)", "Продано шт. (Позиции)", "Выручка, руб.", "Прибыль, руб.");
+                    .SetHeaders(
+                        "№ чека",
+                        "Дата продажи",
+                        "Клиент",
+                        "Товар",
+                        "Кол-во, шт.",
+                        "Цена продажи, руб.",
+                        "Сумма, руб.",
+                        "Прибыль, руб.");
 
                 foreach (var row in reportRows)
                 {
                     builder.AddRow(
-                        row.Id,
-                        row.Name,
-                        row.SalesCount,
-                        row.TotalQty,
-                        row.Revenue,
+                        row.SaleId,
+                        row.SaleDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm"),
+                        row.ClientName,
+                        row.ProductName,
+                        row.Count,
+                        row.PriceAtSale,
+                        row.Sum,
                         row.Profit);
                 }
 
                 builder.SetTotalRow(
                     "",
+                    "",
+                    "",
                     "ИТОГО:",
-                    reportRows.Sum(x => x.SalesCount),
-                    reportRows.Sum(x => x.TotalQty),
-                    reportRows.Sum(x => x.Revenue),
+                    reportRows.Sum(x => x.Count),
+                    "",
+                    reportRows.Sum(x => x.Sum),
                     reportRows.Sum(x => x.Profit));
 
                 builder.Build(filePath);

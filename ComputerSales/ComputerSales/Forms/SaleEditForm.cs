@@ -12,7 +12,7 @@ namespace ComputerSales.Forms
         public class SaleDraftItem
         {
             public int ProductId { get; set; }
-            public string ProductName { get; set; }
+            public string ProductName { get; set; } = string.Empty;
             public int Count { get; set; }
             public decimal PriceAtSale { get; set; }
             public decimal LineTotal => Count * PriceAtSale;
@@ -20,7 +20,8 @@ namespace ComputerSales.Forms
 
         private readonly BindingList<SaleDraftItem> _items = new BindingList<SaleDraftItem>();
 
-        public int SelectedClientId => (int)cmbClient.SelectedValue;
+        public int SelectedClientId => cmbClient.SelectedValue is int id ? id : 0;
+
         public DateTime SaleDate
         {
             get
@@ -33,21 +34,26 @@ namespace ComputerSales.Forms
                 return DateTime.SpecifyKind(dt, kind).ToUniversalTime();
             }
         }
+
         public decimal TotalAmount => _items.Sum(i => i.LineTotal);
         public IReadOnlyList<SaleDraftItem> SelectedItems => _items.ToList();
 
-        public SaleEditForm(List<Client> clients, List<Product> products)
+        public SaleEditForm()
         {
             InitializeComponent();
+        }
+
+        public SaleEditForm(List<Client> clients, List<Product> products) : this()
+        {
             Text = "Новая продажа";
 
-            cmbClient.DataSource = clients;
-            cmbClient.DisplayMember = "FullName";
-            cmbClient.ValueMember = "Id";
+            cmbClient.DataSource = clients ?? new List<Client>();
+            cmbClient.DisplayMember = nameof(Client.FullName);
+            cmbClient.ValueMember = nameof(Client.Id);
 
-            cmbProduct.DataSource = products;
-            cmbProduct.DisplayMember = "Name";
-            cmbProduct.ValueMember = "Id";
+            cmbProduct.DataSource = products ?? new List<Product>();
+            cmbProduct.DisplayMember = nameof(Product.Name);
+            cmbProduct.ValueMember = nameof(Product.Id);
 
             numCount.Minimum = 1;
             numCount.Maximum = 100000;
@@ -60,16 +66,16 @@ namespace ComputerSales.Forms
 
         private void ConfigureItemsGrid()
         {
-            if (dataGridViewItems.Columns["ProductId"] != null)
-                dataGridViewItems.Columns["ProductId"].Visible = false;
-            if (dataGridViewItems.Columns["ProductName"] != null)
-                dataGridViewItems.Columns["ProductName"].HeaderText = "Товар";
-            if (dataGridViewItems.Columns["Count"] != null)
-                dataGridViewItems.Columns["Count"].HeaderText = "Кол-во";
-            if (dataGridViewItems.Columns["PriceAtSale"] != null)
-                dataGridViewItems.Columns["PriceAtSale"].HeaderText = "Цена";
-            if (dataGridViewItems.Columns["LineTotal"] != null)
-                dataGridViewItems.Columns["LineTotal"].HeaderText = "Сумма";
+            if (dataGridViewItems.Columns[nameof(SaleDraftItem.ProductId)] != null)
+                dataGridViewItems.Columns[nameof(SaleDraftItem.ProductId)].Visible = false;
+            if (dataGridViewItems.Columns[nameof(SaleDraftItem.ProductName)] != null)
+                dataGridViewItems.Columns[nameof(SaleDraftItem.ProductName)].HeaderText = "Товар";
+            if (dataGridViewItems.Columns[nameof(SaleDraftItem.Count)] != null)
+                dataGridViewItems.Columns[nameof(SaleDraftItem.Count)].HeaderText = "Кол-во";
+            if (dataGridViewItems.Columns[nameof(SaleDraftItem.PriceAtSale)] != null)
+                dataGridViewItems.Columns[nameof(SaleDraftItem.PriceAtSale)].HeaderText = "Цена";
+            if (dataGridViewItems.Columns[nameof(SaleDraftItem.LineTotal)] != null)
+                dataGridViewItems.Columns[nameof(SaleDraftItem.LineTotal)].HeaderText = "Сумма";
         }
 
         private void btnAddItem_Click(object sender, EventArgs e)
@@ -111,7 +117,7 @@ namespace ComputerSales.Forms
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (cmbClient.SelectedValue == null)
+            if (SelectedClientId <= 0)
             {
                 MessageBox.Show("Выберите клиента.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -131,21 +137,6 @@ namespace ComputerSales.Forms
         {
             DialogResult = DialogResult.Cancel;
             Close();
-        }
-
-        private void btnSave_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnCancel_Click_1(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnAdd_Click(object sender, EventArgs e)
-        {
-
         }
     }
 }
